@@ -10,7 +10,7 @@ class AuthController extends Controller
     public function login(): void
     {
         if ($this->isLoggedIn()) {
-            $this->redirect('/dashboard');
+            $this->redirect($_SESSION['user']['role'] === 'client' ? '?url=index' : '?url=dashboard');
         }
 
         $error = null;
@@ -22,24 +22,25 @@ class AuthController extends Controller
             $user = (new User())->findByLogin($login);
 
             if ($user && password_verify($password, $user['password'])) {
-                // Protège contre la fixation de session
                 session_regenerate_id(true);
 
                 $_SESSION['user'] = [
                     'id'        => $user['user_id'],
-                    'firstname' => $user['firstname'],
+                    'firstname' => $user['firstname'],  
                     'lastname'  => $user['lastname'],
                     'role'      => $user['role'],
                 ];
 
-                $this->redirect('/dashboard');
+                $this->redirect($_SESSION['user']['role'] === 'client' ? '?url=index' : '?url=dashboard');
             }
 
-            // Message volontairement vague : on ne dit pas si c'est le login ou le mdp
             $error = 'Identifiant ou mot de passe incorrect.';
         }
 
-        $this->render('admin/login', ['error' => $error]);
+        render('Admin/login', [
+        'title' => 'Connexion',
+        'error' => $error,
+]);
     }
 
     public function logout(): void
@@ -47,6 +48,6 @@ class AuthController extends Controller
         $_SESSION = [];
         session_destroy();
 
-        $this->redirect('/login');
+        $this->redirect('?url=login');
     }
 }
