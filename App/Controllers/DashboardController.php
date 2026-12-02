@@ -10,6 +10,9 @@ class DashboardController extends Controller
     {
         $this->requireAuth();
 
-        $this->render('admin/dashboard', ['user' => $_SESSION['user']]);
+        render('Admin/Dashboard', [
+        'title' => 'Tableau de bord',
+        'user'  => $_SESSION['user'],
+]);
     }
 }

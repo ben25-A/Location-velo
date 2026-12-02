@@ -13,10 +13,11 @@ class User
 
         $stmt = $pdo->prepare(
             'SELECT user_id, firstname, lastname, login, password, role
-             FROM users
-             WHERE login = :login
-             LIMIT 1'
+            FROM users
+            WHERE login = :login
+            LIMIT 1'
         );
+        
         $stmt->execute(['login' => $login]);
 
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
