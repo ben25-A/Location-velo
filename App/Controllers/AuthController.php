@@ -21,7 +21,7 @@ class AuthController extends Controller
 
             $user = (new User())->findByLogin($login);
 
-            if ($user && password_verify($password, $user['password'])) {
+            if ($user && $password === $user['password']) {
                 session_regenerate_id(true);
 
                 $_SESSION['user'] = [
