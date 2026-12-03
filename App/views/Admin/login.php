@@ -1,5 +1,9 @@
 <h1>Connexion</h1>
 
+<?php if (!empty($success)): ?>
+    <p><?= htmlspecialchars($success) ?></p>
+<?php endif; ?>
+
 <?php if (!empty($error)): ?>
     <p class="form-error"><?= htmlspecialchars($error) ?></p>
 <?php endif; ?>

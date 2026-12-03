@@ -15,6 +15,9 @@
         <?php else: ?>
             <a href="?url=login">Se connecter</a>
         <?php endif; ?>
+        <?php if (!isset($_SESSION['user'])): ?>
+            <a href="?url=register">Créer un compte</a>
+        <?php endif; ?>
     </header>
 
     <main class="l-main">

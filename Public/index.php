@@ -26,6 +26,7 @@ match ($url) {
     'store'        => $reservationController->store(),
     'confirmation' => $reservationController->confirmation($id),
     'login'        => $authController->login(),
+    'register'     => $authController->createAccount(),
     'logout'       => $authController->logout(),
     'dashboard'    => $dashboardController->index(),
     default        => $homeController->pageErreur(),
