@@ -89,6 +89,22 @@ class ReservationController extends Controller
         ]);
     }
 
+        public function reservations(): void
+    {
+        $this->requireAuth();
+
+        $flash = $_SESSION['flash'] ?? null;
+        $flashError = $_SESSION['flash_error'] ?? null;
+        unset($_SESSION['flash'], $_SESSION['flash_error']);
+
+        render('Admin/reservations', [
+            'title'        => 'Réservations en attente',
+            'reservations' => (new ReservationRepository())->searchPending(),
+            'flash'        => $flash,
+            'flashError'   => $flashError,
+        ]);
+    }
+
     public function confirmation(int $num): void
     {
         if (!$this->isLoggedIn()) {
