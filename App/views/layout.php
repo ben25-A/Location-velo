@@ -10,6 +10,11 @@
     <header>
         <a href="?url=index">Accueil</a>
 
+        <?php if (isset($_SESSION['user'])
+            && in_array($_SESSION['user']['role'] ?? '', ['admin', 'employee'], true)): ?>
+            <a href="?url=dashboard">Tableau de bord</a>
+        <?php endif; ?>
+
         <?php if (isset($_SESSION['user'])): ?>
             <a href="?url=logout">Se déconnecter</a>
         <?php else: ?>
