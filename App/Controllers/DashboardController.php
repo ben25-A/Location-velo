@@ -100,6 +100,22 @@ class DashboardController extends Controller
             $_SESSION['flash_error'] = "Cette réservation n'existe pas.";
         }
 
-        $this->redirect('?url=reservations');
+                $this->redirect(($_POST['back'] ?? '') === 'all' ? '?url=all-reservations' : '?url=reservations');
+    }
+
+    public function allReservations(): void
+    {
+        $this->requireAdmin();
+
+        $flash = $_SESSION['flash'] ?? null;
+        $flashError = $_SESSION['flash_error'] ?? null;
+        unset($_SESSION['flash'], $_SESSION['flash_error']);
+
+        render('Admin/all_reservations', [
+            'title'        => 'Toutes les réservations',
+            'reservations' => (new ReservationRepository())->findAllWithDetails(),
+            'flash'        => $flash,
+            'flashError'   => $flashError,
+        ]);
     }
 }

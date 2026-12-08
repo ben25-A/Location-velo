@@ -141,4 +141,18 @@ class ReservationRepository
 
         return $query->rowCount() > 0;
     }
+
+    public function findAllWithDetails(): array
+    {
+        $query = $this->pdo->query(
+            "SELECT r.res_num, r.res_date, r.start_date, r.end_date, r.status,
+                    u.firstname, u.lastname, b.registration_number
+            FROM reservations r
+            JOIN users u ON u.user_id = r.user_id
+            JOIN bikes b ON b.bike_id = r.bike_id
+            ORDER BY r.start_date DESC"
+        );
+
+        return $query->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

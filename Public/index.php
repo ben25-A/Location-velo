@@ -40,6 +40,7 @@ match ($url) {
     'reservation-delete'  => $dashboardController->deleteReservation(),
     'users'               => $userController->index(),
     'user-store'          => $userController->store(),
+    'all-reservations'    => $dashboardController->allReservations(),
     'user-delete'         => $userController->delete(),
     default        => $homeController->pageErreur(),
 };

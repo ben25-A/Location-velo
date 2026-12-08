@@ -13,6 +13,9 @@
     <a class="button" href="?url=bike-create">Enregistrer un vélo</a>
     <a class="button" href="?url=reservations">Réservations en attente</a>
     <a class="button" href="?url=users">Comptes utilisateurs</a>
+    <?php if ($user['role'] === 'admin'): ?>
+        <a class="button" href="?url=all-reservations">Toutes les réservations</a>
+    <?php endif; ?>
 </nav>
 
 <h2>Vélos enregistrés (<?= count($bikes) ?>)</h2>
