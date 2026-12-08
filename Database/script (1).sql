@@ -1,3 +1,4 @@
+-- Active: 1776758235529@@127.0.0.1@3306@boutique
 CREATE DATABASE IF NOT EXISTS location_velo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE location_velo;
 
@@ -33,3 +34,7 @@ CREATE TABLE reservations (
    FOREIGN KEY(`user_id`) REFERENCES `users`(`user_id`),
    FOREIGN KEY(`bike_id`) REFERENCES `bikes`(`bike_id`)
 );
+
+INSERT INTO users (firstname, lastname, login, password, role) VALUES ('Admin', 'Admin', 1001, 'admin', 'admin');
+
+SELECT login, password FROM users;
