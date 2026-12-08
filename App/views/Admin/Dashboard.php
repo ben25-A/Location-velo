@@ -12,6 +12,7 @@
 <nav>
     <a class="button" href="?url=bike-create">Enregistrer un vélo</a>
     <a class="button" href="?url=reservations">Réservations en attente</a>
+    <a class="button" href="?url=users">Comptes utilisateurs</a>
 </nav>
 
 <h2>Vélos enregistrés (<?= count($bikes) ?>)</h2>

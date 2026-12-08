@@ -70,8 +70,7 @@ class ReservationRepository
 
         public function searchPending(string $search = ''): array
     {
-        $sql = "SELECT r.res_num, r.res_date, r.start_date, r.end_date,
-                       u.firstname, u.lastname, b.registration_number
+        $sql = "SELECT r.res_num, r.res_date, r.start_date, r.end_date, u.firstname, u.lastname, b.registration_number
                 FROM reservations r
                 JOIN users u ON u.user_id = r.user_id
                 JOIN bikes b ON b.bike_id = r.bike_id
@@ -128,6 +127,15 @@ class ReservationRepository
             WHERE res_num = :num AND status = 'pending'"
         );
         $query->bindValue(':status', $status, PDO::PARAM_STR);
+        $query->bindValue(':num', $resNum, PDO::PARAM_INT);
+        $query->execute();
+
+        return $query->rowCount() > 0;
+    }
+
+        public function delete(int $resNum): bool
+    {
+        $query = $this->pdo->prepare("DELETE FROM reservations WHERE res_num = :num");
         $query->bindValue(':num', $resNum, PDO::PARAM_INT);
         $query->execute();
 

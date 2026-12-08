@@ -9,6 +9,7 @@ use App\Controllers\DashboardController;
 use App\Controllers\HomeController;
 use App\Controllers\ReservationController;
 use App\Controllers\BikeController;
+use App\Controllers\UserController;
 
 date_default_timezone_set('Europe/Paris');
 session_start();
@@ -21,6 +22,7 @@ $reservationController = new ReservationController();
 $authController = new AuthController();
 $dashboardController = new DashboardController();
 $bikeController= new BikeController();
+$userController = new UserController();
 
 match ($url) {
     'index'        => $homeController->index(),
@@ -35,5 +37,9 @@ match ($url) {
     'bike-store'   => $bikeController->store(),
     'reservations'        => $dashboardController->reservations(),
     'reservation-status'  => $dashboardController->updateReservationStatus(),
+    'reservation-delete'  => $dashboardController->deleteReservation(),
+    'users'               => $userController->index(),
+    'user-store'          => $userController->store(),
+    'user-delete'         => $userController->delete(),
     default        => $homeController->pageErreur(),
 };

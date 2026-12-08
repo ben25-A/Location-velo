@@ -19,7 +19,7 @@ class BikeController extends Controller
     {
         $this->requireAuth();
 
-        render('Admin/bike_form', [
+        render('Admin/Bike_form', [
             'title'  => 'Enregistrer un vélo',
             'error'  => null,
             'values' => ['registration_number' => '', 'availability' => true],
@@ -65,7 +65,7 @@ class BikeController extends Controller
             $this->redirect('?url=dashboard');
         }
 
-        render('Admin/bike_form', [
+        render('Admin/Bike_form', [
             'title'  => 'Enregistrer un vélo',
             'error'  => $error,
             'values' => [
@@ -80,7 +80,6 @@ class BikeController extends Controller
      */
     private function uploadPhoto(?array $file): array
     {
-        // La photo est optionnelle
         if ($file === null || $file['error'] === UPLOAD_ERR_NO_FILE) {
             return [null, null];
         }

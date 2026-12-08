@@ -18,6 +18,13 @@
                     <button type="submit" name="action" value="reject" class="button button-danger"
                         onclick="return confirm('Refuser la demande #<?= (int) $r['res_num'] ?> ?')">Refuser</button>
                 </form>
+                <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                    <form class="actions" method="post" action="?url=reservation-delete"
+                        onsubmit="return confirm('Supprimer définitivement la demande #<?= (int) $r['res_num'] ?> ?')">
+                        <input type="hidden" name="res_num" value="<?= (int) $r['res_num'] ?>">
+                        <button type="submit" class="button button-danger">Supprimer</button>
+                    </form>
+                <?php endif; ?>
             </td>
         </tr>
     <?php endforeach; ?>

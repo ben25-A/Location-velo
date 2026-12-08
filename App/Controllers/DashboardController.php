@@ -82,4 +82,24 @@ class DashboardController extends Controller
 
         $this->redirect('?url=reservations');
     }
+
+        public function deleteReservation(): void
+    {
+        $this->requireAdmin();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->pageErreur();
+            return;
+        }
+
+        $resNum = (int) ($_POST['res_num'] ?? 0);
+
+        if ((new ReservationRepository())->delete($resNum)) {
+            $_SESSION['flash'] = "Réservation #$resNum supprimée.";
+        } else {
+            $_SESSION['flash_error'] = "Cette réservation n'existe pas.";
+        }
+
+        $this->redirect('?url=reservations');
+    }
 }
