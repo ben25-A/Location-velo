@@ -82,15 +82,4 @@ class DashboardController extends Controller
 
         $this->redirect('?url=reservations');
     }
-
-    public function searchReservations(): void
-    {
-        $this->requireAuth();
-
-        $search = trim((string) ($_GET['q'] ?? ''));
-        $reservations = (new ReservationRepository())->searchPending($search);
-
-        // Pas de layout : on renvoie seulement les lignes du tableau
-        require __DIR__ . '/../Views/Admin/_reservation_rows.php';
-    }
 }

@@ -34,7 +34,6 @@ match ($url) {
     'bike-create'  => $bikeController->create(),
     'bike-store'   => $bikeController->store(),
     'reservations'        => $dashboardController->reservations(),
-    'reservations-search' => $dashboardController->searchReservations(),
     'reservation-status'  => $dashboardController->updateReservationStatus(),
     default        => $homeController->pageErreur(),
 };

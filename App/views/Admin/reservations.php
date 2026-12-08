@@ -34,5 +34,3 @@
         </tbody>
     </table>
 </div>
-
-<script src="js/search.js"></script>
